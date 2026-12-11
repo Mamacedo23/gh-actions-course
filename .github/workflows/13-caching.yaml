@@ -7,6 +7,11 @@ on:
         description: 'Wheter to execute cache step'
         type: boolean
         default: true
+      node-version:
+        description: 'Node version to use'
+        type: choice
+        options: [24.x, 20.x, 18.x]
+        default: '24.x'
 
 jobs:
   build:
@@ -20,7 +25,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: '24.x'
+          node-version: ${{ inputs.node-version }}
       - name: Install dependencies
         run: npm ci
       - name: Testing
